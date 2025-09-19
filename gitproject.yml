@@ -1,0 +1,130 @@
+name: Phase 1 - Architecture & Domain Design
+description: >-
+  Define microservice boundaries, draft API/event contracts, decide tech stack, and create architecture documentation for the AWS EKS Crypto/Fiat Payment Platform.
+
+columns:
+  - name: 📝 To Do
+  - name: 🚧 In Progress
+  - name: ✅ Done
+
+issues:
+  # --- Epic: System Blueprint ---
+  - title: Define microservice boundaries
+    body: |
+      Document all backend services (Identity, Payment Orchestration, Crypto, Traditional, Merchant, Settlement, Pricing, Transaction, Risk & Compliance, Notification, Analytics).
+      - Clarify responsibilities
+      - Define owned data
+      - Define inter-service communication
+    labels: [architecture, backend, phase1]
+    column: 📝 To Do
+
+  - title: Draw high-level architecture diagram
+    body: |
+      Create a diagram showing:
+      - All microservices
+      - Databases (PostgreSQL, Redis)
+      - Kafka topics
+      - External APIs (Stripe, blockchain, banking)
+      Use Mermaid.js for GitHub README.
+    labels: [diagram, documentation, phase1]
+    column: 📝 To Do
+
+  - title: Draft database schemas
+    body: |
+      Define PostgreSQL ERD for:
+      - Users
+      - Merchants
+      - Transactions
+      - Payments
+      Ensure data ownership per service is respected.
+    labels: [database, backend, phase1]
+    column: 📝 To Do
+
+  - title: Define event contracts
+    body: |
+      Draft JSON schema for core events:
+      - payment.initiated
+      - payment.completed
+      - settlement.initiated
+      - settlement.failed
+      Document event payloads and publishing services.
+    labels: [events, kafka, phase1]
+    column: 📝 To Do
+
+  # --- Epic: Tech Stack & Repo Setup ---
+  - title: Decide repo strategy
+    body: |
+      Choose between:
+      - Monorepo (Nx, Gradle multi-project)
+      - Polyrepo (one repo per service)
+      Document pros/cons and final decision.
+    labels: [repo, devops, phase1]
+    column: 📝 To Do
+
+  - title: Backend project skeleton
+    body: |
+      Initialize Spring Boot projects:
+      - identity-service
+      - payment-orchestration-service
+      - crypto-service
+      Configure Gradle/Maven, code style, and linting rules.
+    labels: [backend, java, phase1]
+    column: 📝 To Do
+
+  - title: Frontend workspace setup
+    body: |
+      Initialize Next.js 14 project with:
+      - TypeScript
+      - TailwindCSS
+      - ESLint + Prettier
+      - React Query
+      Configure initial folder structure.
+    labels: [frontend, react, phase1]
+    column: 📝 To Do
+
+  - title: Terraform baseline
+    body: |
+      Create initial Terraform modules for:
+      - VPC
+      - Subnets
+      - Security groups
+      No resources yet, just scaffolding for AWS networking.
+    labels: [terraform, devops, phase1]
+    column: 📝 To Do
+
+  # --- Epic: Design Decisions ---
+  - title: Wallet abstraction model
+    body: |
+      Document how the backend will:
+      - Create/manage wallets invisibly for users
+      - Map deposit addresses per transaction
+      - Abstract away blockchain complexity
+    labels: [crypto, design, phase1]
+    column: 📝 To Do
+
+  - title: Unified checkout API contract
+    body: |
+      Draft OpenAPI spec for `/checkout` endpoint:
+      - Accepts paymentMethod (crypto, card, bank)
+      - Returns status + fee breakdown
+      - Includes idempotency key
+    labels: [api, backend, phase1]
+    column: 📝 To Do
+
+  - title: Service communication strategy
+    body: |
+      Define guidelines:
+      - REST for synchronous calls
+      - Kafka for async events
+      - WebSocket for real-time pricing
+      Document this in architecture notes.
+    labels: [architecture, design, phase1]
+    column: 📝 To Do
+
+  - title: Currency & conversion rules
+    body: |
+      Decide supported currencies for MVP:
+      - USD, EUR, BTC, ETH, USDC
+      Define conversion rules and mock exchange rate strategy.
+    labels: [pricing, backend, phase1]
+    column: 📝 To Do
